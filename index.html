@@ -70,9 +70,7 @@ body.tema-neon .sub:not([style*=&quot;color&quot;]){color:#FFFFFF !important}
 &lt;p class=&quot;sub-akun&quot;&gt;Masuk atau buat akun untuk bermain&lt;/p&gt;&lt;/div&gt;
 &lt;div id=&quot;kartuSudahLogin&quot; class=&quot;card&quot; style=&quot;display:none;text-align:center&quot;&gt;&lt;b style=&quot;font-size:18px&quot;&gt;Halo, &lt;span id=&quot;namaSudahLogin&quot;&gt;-&lt;/span&gt;!&lt;/b&gt;&lt;p class=&quot;small&quot;&gt;Kamu sudah masuk.&lt;/p&gt;&lt;button class=&quot;btn&quot; id=&quot;btnMasukHalaman2&quot; onclick=&quot;keHalaman2()&quot; style=&quot;background:#16a34a;color:#fff;margin-top:10px&quot;&gt;Masuk ke Halaman 2 (Pilih Game)&lt;/button&gt;&lt;button id=&quot;btnLanjutHost&quot; class=&quot;btn&quot; onclick=&quot;lanjutJadiHost()&quot; style=&quot;background:#7c3aed;color:#fff;margin-top:8px;display:none&quot;&gt;Lanjut jadi Host&lt;/button&gt;&lt;button class=&quot;btn&quot; onclick=&quot;tampilkanFormAkun()&quot; style=&quot;background:#e2e8f0;color:#111;margin-top:8px&quot;&gt;Ganti Akun&lt;/button&gt;&lt;button class=&quot;btn&quot; onclick=&quot;keluarAkunHalaman1()&quot; style=&quot;background:#dc2626;color:#fff;margin-top:8px&quot;&gt;Keluar&lt;/button&gt;&lt;/div&gt;
 &lt;div id=&quot;kartuAkun&quot; class=&quot;card&quot;&gt;&lt;button id=&quot;btnMinAkun&quot; onclick=&quot;toggleMinAkun()&quot; title=&quot;Minimize&quot; style=&quot;position:absolute;top:10px;right:10px;background:#111;color:#fff;border:0;border-radius:8px;width:32px;height:32px;font-size:16px;font-weight:900;cursor:pointer;z-index:2&quot;&gt;—&lt;/button&gt;&lt;h2 class=&quot;judul-form&quot;&gt;Selamat Datang&lt;/h2&gt;&lt;p class=&quot;desc-form&quot;&gt;Satu akun untuk bermain sebagai Host atau Pemain.&lt;/p&gt;
-&lt;div id=&quot;isiKartuAkun&quot;&gt;&lt;div class=&quot;tab&quot;&gt;&lt;button id=&quot;tabDaftar&quot; onclick=&quot;pilihTabAkun(&#x27;daftar&#x27;)&quot; style=&quot;background:#111;color:#fff&quot;&gt;Daftar&lt;/button&gt;&lt;button id=&quot;tabLogin&quot; onclick=&quot;pilihTabAkun(&#x27;login&#x27;)&quot; style=&quot;background:transparent;color:#475569&quot;&gt;Masuk&lt;/button&gt;&lt;/div&gt;
-&lt;div id=&quot;formDaftar&quot; style=&quot;margin-top:4px&quot;&gt;&lt;label&gt;Username&lt;/label&gt;&lt;input id=&quot;akunUserBaru&quot; type=&quot;text&quot; placeholder=&quot;Masukkan username, misal: kowel&quot; maxlength=&quot;20&quot;&gt;&lt;label&gt;Password&lt;/label&gt;&lt;input id=&quot;akunPinBaru&quot; type=&quot;password&quot; maxlength=&quot;32&quot; placeholder=&quot;Minimal 8 karakter&quot;&gt;&lt;label&gt;Konfirmasi Password&lt;/label&gt;&lt;input id=&quot;akunPinUlang&quot; type=&quot;password&quot; maxlength=&quot;32&quot; placeholder=&quot;Ulangi password&quot;&gt;&lt;button class=&quot;btn&quot; onclick=&quot;daftarAkun()&quot; style=&quot;background:#16a34a;color:#fff;margin-top:16px&quot;&gt;Daftar&lt;/button&gt;&lt;p class=&quot;small&quot; id=&quot;infoDaftar&quot; style=&quot;margin:8px 0 0;color:#b45309;white-space:pre-line&quot;&gt;&lt;/p&gt;&lt;/div&gt;
-&lt;div id=&quot;formLogin&quot; style=&quot;margin-top:4px;display:none&quot;&gt;&lt;label&gt;Username&lt;/label&gt;&lt;input id=&quot;akunUserLogin&quot; type=&quot;text&quot; placeholder=&quot;Masukkan username&quot; maxlength=&quot;20&quot;&gt;&lt;label&gt;Password&lt;/label&gt;&lt;input id=&quot;akunPinLogin&quot; type=&quot;password&quot; maxlength=&quot;32&quot; placeholder=&quot;Masukkan password&quot;&gt;&lt;button class=&quot;btn&quot; onclick=&quot;loginAkun()&quot; style=&quot;background:#7c3aed;color:#fff;margin-top:16px&quot;&gt;Masuk&lt;/button&gt;&lt;p class=&quot;small&quot; id=&quot;infoLogin&quot; style=&quot;margin:8px 0 0;color:#b45309;white-space:pre-line&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div id=&quot;isiKartuAkun&quot;&gt;&lt;/div&gt;
 
 &lt;/div&gt;
 
@@ -117,8 +115,14 @@ function updateAplikasi(){ try{ parent.location.href=parent.location.pathname+&#
 setTimeout(cekUpdate, 5000); setInterval(cekUpdate, 60000);
 // FIX V370: refreshPengaturan - dipanggil induk tiap toggle + via storage event (Akun sebelumnya TIDAK punya storage listener, jadi tidak pernah sinkron sampai reload).
 function refreshPengaturan(){ try{ musikOn=(localStorage.getItem(&#x27;xms_musik&#x27;)!==&#x27;OFF&#x27;); }catch(e){} try{ terapkanTema(); }catch(e){}
+// V12: Buat Admin Pertama (Firebase baru) - cuma bisa kalau admin belum ada
 
 
+
+
+
+  }catch(e){ if(info) info.textContent=&#x27;Gagal buat admin: &#x27;+(e.message||e); }
+}
 
  }
 
@@ -136,8 +140,8 @@ function lanjutJadiHost(){ // V291: Host langsung ke Bingo75 (room dipulihkan, t
   setTimeout(function(){ try{ var f=parent.document.getElementById(&#x27;frame-bingo75&#x27;); var w=f &amp;&amp; f.contentWindow; if(w &amp;&amp; w.pulihkanHost) w.pulihkanHost(); }catch(e){} }, 400);
 }
 function tampilkanSudahLogin(u){ let k1=document.getElementById(&#x27;kartuSudahLogin&#x27;); let k2=document.getElementById(&#x27;kartuAkun&#x27;); let nm=document.getElementById(&#x27;namaSudahLogin&#x27;); if(nm) nm.textContent=u; if(k1) k1.style.display=&#x27;block&#x27;; if(k2) k2.style.display=&#x27;none&#x27;; // V291: tampilkan tombol Lanjut jadi Host kalau akun ini Host + punya sesi room
-  try{ let tipe=localStorage.getItem(&#x27;xms_akun_tipe&#x27;)||&#x27;&#x27;; let hu=localStorage.getItem(&#x27;xms_host_user&#x27;)||&#x27;&#x27;; let hr=localStorage.getItem(&#x27;xms_host_room&#x27;)||&#x27;&#x27;; let bLH=document.getElementById(&#x27;btnLanjutHost&#x27;); if(bLH) bLH.style.display=(tipe===&#x27;host&#x27; &amp;&amp; hu===u &amp;&amp; hr)?&#x27;block&#x27;:&#x27;none&#x27;; let btnMasuk=document.getElementById(&#x27;btnMasukHalaman2&#x27;); if(btnMasuk){ if(tipe===&#x27;admin&#x27;){ if(info) info.textContent=&#x27;Login Admin hanya di Website Admin: xionmansit.github.io/xmsbingoadmin&#x27;; return; } else { btnMasuk.textContent=&#x27;Masuk ke Halaman 2 (Pilih Game)&#x27;; btnMasuk.style.background=&#x27;#16a34a&#x27;; } } }catch(e){} }
-function keHalaman2(){ try{ var tipe=&#x27;&#x27;; try{ tipe=localStorage.getItem(&#x27;xms_akun_tipe&#x27;)||&#x27;&#x27;; }catch(e){} if(tipe===&#x27;admin&#x27;){ parent.switchView(&#x27;admin&#x27;); } else { parent.switchView(&#x27;landing&#x27;); } }catch(e){} }
+  try{ let tipe=localStorage.getItem(&#x27;xms_akun_tipe&#x27;)||&#x27;&#x27;; let hu=localStorage.getItem(&#x27;xms_host_user&#x27;)||&#x27;&#x27;; let hr=localStorage.getItem(&#x27;xms_host_room&#x27;)||&#x27;&#x27;; let bLH=document.getElementById(&#x27;btnLanjutHost&#x27;); if(bLH) bLH.style.display=(tipe===&#x27;host&#x27; &amp;&amp; hu===u &amp;&amp; hr)?&#x27;block&#x27;:&#x27;none&#x27;; let btnMasuk=document.getElementById(&#x27;btnMasukHalaman2&#x27;); if(btnMasuk){ if(tipe===&#x27;admin&#x27;){ btnMasuk.textContent=&#x27;Masuk ke Pengaturan Admin&#x27;; btnMasuk.style.background=&#x27;#7c3aed&#x27;; } else { btnMasuk.textContent=&#x27;Masuk ke Halaman 2 (Pilih Game)&#x27;; btnMasuk.style.background=&#x27;#16a34a&#x27;; } } }catch(e){} }
+function keHalaman2(){ try{ var tipe=&#x27;&#x27;; try{ tipe=localStorage.getItem(&#x27;xms_akun_tipe&#x27;)||&#x27;&#x27;; }catch(e){} if(tipe===&#x27;admin&#x27;){ if(info) info.textContent=&#x27;Login Admin hanya di Website Admin: xionmansit.github.io/xmsbingoadmin&#x27;; return; } else { parent.switchView(&#x27;landing&#x27;); } }catch(e){} }
 function keluarAkunHalaman1(){ try{ localStorage.removeItem(&#x27;xms_akun&#x27;); localStorage.removeItem(&#x27;xms_akun_tipe&#x27;); }catch(e){} akunPinSementara=&#x27;&#x27;; try{ if(parent.updateProfilMelayang) parent.updateProfilMelayang(); }catch(e){} tampilkanFormAkun(); }
 
 
@@ -226,7 +230,8 @@ async function loginAkun(){ let info=document.getElementById(&#x27;infoLogin&#x2
         akunPinSementara=p;
         try{ try{ await catatLogin(u, &#x27;admin&#x27;, shPath); }catch(e){} localStorage.setItem(&#x27;xms_akun&#x27;,&#x27;admin&#x27;); localStorage.setItem(&#x27;xms_akun_tipe&#x27;,&#x27;admin&#x27;);
     try{
-            localStorage.setItem(&#x27;xms_host_user&#x27;,&#x27;admin&#x27;);
+      // V12: Kunci sesi admin untuk pulihkanAdmin di iframe Admin/Bingo75 (sebelumnya tidak di-set -&gt; panel Admin tidak ke-load)
+      localStorage.setItem(&#x27;xms_host_user&#x27;,&#x27;admin&#x27;);
       try{ localStorage.setItem(&#x27;xms_admin_device&#x27;, localStorage.getItem(&#x27;xms_device_id&#x27;)||&#x27;&#x27;); }catch(e2){}
       try{ await apiAkunTulis(&#x27;/config/adminAktif.json&#x27;, {deviceId:(function(){ try{ return localStorage.getItem(&#x27;xms_device_id&#x27;)||&#x27;&#x27;; }catch(e2){ return &#x27;&#x27;; } })(), waktu:serverNow(), username:&#x27;admin&#x27;}); }catch(e2){}
     }catch(e2){} }catch(e){}
@@ -234,7 +239,7 @@ async function loginAkun(){ let info=document.getElementById(&#x27;infoLogin&#x2
         keHalaman2();
         return;
       }
-      if(!sh){ if(info) info.textContent=&#x27;Akun tidak ditemukan. Cek username &amp; password.&#x27;; try{  }catch(e){} return; }
+      if(!sh){ if(info) info.textContent=&#x27;Akun tidak ditemukan. Cek username &amp; password.&#x27;; return; }
       let jmlAd=((kunciAdmin &amp;&amp; kunciAdmin.salah)||0)+1;
       try{ await apiAkunTulis(&#x27;/config/kunciAdmin.json&#x27;, {salah:jmlAd, sampai: jmlAd&gt;=5 ? serverNow()+60000 : 0}); }catch(e){}
       if(info) info.textContent = jmlAd&gt;=5 ? &#x27;Password Admin salah 5x. Terkunci 1 menit.&#x27; : &#x27;Password Admin salah. (&#x27;+jmlAd+&#x27;/5)&#x27;;
@@ -1271,17 +1276,6 @@ function tutupJoin(){ var j=document.getElementById(&#x27;join&#x27;); if(j) j.s
 function kePemain(){ try{ var tipe=&#x27;&#x27;; try{ tipe=localStorage.getItem(&#x27;xms_akun_tipe&#x27;)||&#x27;&#x27;; }catch(e){} if(!localStorage.getItem(&#x27;xms_akun&#x27;)){ popupInfo(&#x27;Login dulu untuk JOIN ROOM.&#x27;); return; } /* V365: semua peran (Pemain / Host / Admin) bisa JOIN ROOM - tidak ada lagi penolakan peran */   var j=document.getElementById(&#x27;join&#x27;); if(!j){ popupInfo(&#x27;Form gabung tidak ketemu, refresh halaman.&#x27;); return; } j.style.display=&#x27;block&#x27;; var k=document.getElementById(&#x27;kode&#x27;); if(k) k.focus(); /* V297: tanpa nama - cuma Kode Room */ }catch(e){ popupInfo(&#x27;Gagal buka form pemain: &#x27;+e.message); } }
 async 
 
-  muatNotifTelegram(); // V217: isi form Notif Telegram dari server pas panel Admin dibuka
-// V217: Notif Telegram login Admin saja via Telegram Bot API (gratis, tanpa slot penuh) - setting di server config/notifTelegram, diisi dari panel Admin (Password Admin)
-// Bot Token + Chat ID TIDAK ditanam di HTML - diisi Admin dari panel, jadi tidak kelihatan di source code
-async function kirimNotifTelegram(pesan){
-  try{
-    let cfg=null; try{ cfg=await api(&#x27;GET&#x27;,&#x27;/config/notifTelegram.json&#x27;); }catch(e){ return; }
-    if(!cfg || !cfg.aktif || !cfg.token || !cfg.chatId) return;
-    let url=&#x27;https://api.telegram.org/bot&#x27;+String(cfg.token).trim()+&#x27;/sendMessage?chat_id=&#x27;+encodeURIComponent(String(cfg.chatId).trim())+&#x27;&amp;text=&#x27;+encodeURIComponent(pesan);
-    try{ await fetch(url); }catch(e){}
-  }catch(e){}
-}
 function toggleNotifTelegram(){ let w=document.getElementById(&#x27;isiNotifTelegram&#x27;); if(!w) return; let buka=w.style.display===&#x27;none&#x27;; w.style.display=buka?&#x27;block&#x27;:&#x27;none&#x27;; let b=document.getElementById(&#x27;btnNotifTelegram&#x27;); if(b) b.textContent=buka?&#x27;▲ Minimize&#x27;:&#x27;▼ Tampilkan&#x27;; }
 function toggleDaftarPemain(){ let w=document.getElementById(&#x27;isiDaftarPemain&#x27;); if(!w) return; let buka=w.style.display===&#x27;none&#x27;; w.style.display=buka?&#x27;block&#x27;:&#x27;none&#x27;; let b=document.getElementById(&#x27;btnDaftarPemain&#x27;); if(b) b.textContent=buka?&#x27;▲ Minimize&#x27;:&#x27;▼ Tampilkan&#x27;; } // V365: minimize Daftar Pemain
 async function kirimBroadcast(){ /* V365: Admin kirim pengumuman ke semua pemain */
@@ -1636,7 +1630,49 @@ async function konfirmasiPinHost(){
   /* V365: cek blokir Admin (B) */
   try{ let bl=await api(&#x27;GET&#x27;,&#x27;/config/blokir/&#x27;+encodeURIComponent(user)+&#x27;.json&#x27;); if(bl){ if(infoEl) infoEl.textContent=&#x27;Akun ini diblokir Admin. Hubungi Admin.&#x27;; popupInfo(&#x27;Akun ini diblokir Admin. Hubungi Admin via WhatsApp untuk dibuka.&#x27;); return; } }catch(e){}
   // V71: ADMIN - di luar 5 Host, tidak kehitung kuota
-  if(user===&#x27;admin&#x27;){ popupInfo(&#x27;Login Admin hanya di Website Admin: xionmansit.github.io/xmsbingoadmin&#x27;); return; }
+  if(user===&#x27;admin&#x27;){
+    // V103: kunci login Admin di SERVER (bukan localStorage - localStorage bisa dihapus untuk bypass)
+    let kunciAdmin=null; try{ kunciAdmin = await api(&#x27;GET&#x27;,&#x27;/config/kunciAdmin.json&#x27;); }catch(err){}
+    if(kunciAdmin &amp;&amp; kunciAdmin.sampai &amp;&amp; serverNow() &gt;= kunciAdmin.sampai){ kunciAdmin=null; try{ await api(&#x27;DELETE&#x27;,&#x27;/config/kunciAdmin.json&#x27;); }catch(err){} } // kunci sudah kadaluwarsa -&gt; hitungan salah di-reset
+    if(kunciAdmin &amp;&amp; kunciAdmin.sampai &amp;&amp; serverNow() &lt; kunciAdmin.sampai){
+      let sisa=Math.ceil((kunciAdmin.sampai-serverNow())/1000);
+      if(infoEl) infoEl.textContent=&#x27;Password Admin terkunci &#x27;+sisa+&#x27; detik lagi.&#x27;;
+      popupInfo(&#x27;Terlalu banyak salah Password. Terkunci &#x27;+sisa+&#x27; detik lagi.&#x27;);
+      return;
+    }
+    let sh=null; let gagalAmbil=false;
+    try{ sh = await api(&#x27;GET&#x27;,&#x27;/config/admin.json&#x27;); }catch(err){ gagalAmbil=true; }
+    // V97 (Bug 1): kalau gagal ambil data karena jaringan, JANGAN tulis apa-apa - Password lama tidak boleh tertimpa
+    if(gagalAmbil){ if(infoEl) infoEl.textContent=&#x27;Gagal cek Password Admin (jaringan). Coba lagi.&#x27;; popupInfo(&#x27;Gagal cek Password Admin (jaringan). Coba lagi, Password tidak diubah.&#x27;); return; }
+    if(!sh || (!sh.pinHash &amp;&amp; !sh.pin)){ try{ let lama = await api(&#x27;GET&#x27;,&#x27;/config/superhost.json&#x27;); if(lama &amp;&amp; (lama.pinHash || lama.pin)) sh=lama; }catch(err){} } // V365: dukung pinHash
+    // V97 (Kelemahan 2): tidak ada Password bawaan 9999 lagi - pertama kali, Password yang diketik jadi Password Admin baru
+    if(!sh || !sh.pin){
+      if(!await tanya(&#x27;Belum ada Password Admin. Jadikan Password yang baru kamu ketik sebagai Password Admin baru?&#x27;)){ return; }
+      let _sAdmin=buatSalt(); try{ await api(&#x27;PUT&#x27;,&#x27;/config/admin.json&#x27;, {pinHash:hashPin(pin,_sAdmin), salt:_sAdmin}); }catch(err){ popupInfo(&#x27;Gagal simpan Password Admin baru: &#x27;+err.message); return; }
+      sh={pinHash:hashPin(pin,_sAdmin), salt:_sAdmin}; // V365: Password Admin baru disimpan hash+salt
+    }
+    // V365: verifikasi Admin via hash+salt (migrasi otomatis dari plaintext lama)
+    let okAdminB75 = await cekPinTersimpan(sh, pin, async function(nb){ try{ await api(&#x27;PUT&#x27;,&#x27;/config/admin.json&#x27;, nb); }catch(e){} });
+    if(!okAdminB75){
+      let jml=((kunciAdmin &amp;&amp; kunciAdmin.salah)||0)+1;
+      let dataKunci={salah:jml, sampai: jml&gt;=5 ? serverNow()+60000 : 0};
+      try{ await api(&#x27;PUT&#x27;,&#x27;/config/kunciAdmin.json&#x27;, dataKunci); }catch(err){} // V103: hitungan salah Password tersimpan di server
+      if(infoEl) infoEl.textContent = jml&gt;=5 ? &#x27;Password Admin salah. Terkunci 1 menit.&#x27; : &#x27;Password Admin salah. (&#x27;+jml+&#x27;/5)&#x27;;
+      popupInfo(jml&gt;=5 ? &#x27;Password Admin salah 5x. Terkunci 1 menit.&#x27; : &#x27;Password Admin salah. (&#x27;+jml+&#x27;/5)&#x27;);
+      return;
+    }
+    try{ await api(&#x27;DELETE&#x27;,&#x27;/config/kunciAdmin.json&#x27;); }catch(err){} // Password benar -&gt; hitungan salah di-reset
+    hostUser=&#x27;admin&#x27;; mode=&#x27;admin&#x27;; roomId=null;
+    try{ localStorage.setItem(&#x27;xms_host_user&#x27;,&#x27;admin&#x27;); }catch(err){}
+    try{ await catatLoginB75(&#x27;admin&#x27;, &#x27;admin&#x27;, &#x27;/config/admin.json&#x27;); }catch(e){}
+    try{ localStorage.setItem(&#x27;xms_admin_device&#x27;, deviceId); }catch(err){} // V214: kunci Admin ke HP ini
+    try{ await api(&#x27;PUT&#x27;,&#x27;/config/adminAktif.json&#x27;, {deviceId:deviceId, waktu:serverNow(), username:&#x27;admin&#x27;}); }catch(err){} // V214: kunci Admin ke HP ini (server)
+    document.getElementById(&#x27;home&#x27;).classList.add(&#x27;hidden&#x27;); document.getElementById(&#x27;admin&#x27;).classList.remove(&#x27;hidden&#x27;);
+    setStatus(true,&#x27;Terhubung ✓ Admin&#x27;);
+    /* admin pindah ke Website Admin */
+    kirimNotifTelegram(&#x27;⚠️ Admin baru saja LOGIN ke XMS Bingo (jam &#x27;+new Date().toLocaleTimeString(&#x27;id-ID&#x27;)+&#x27;)&#x27;); // V217: notif Telegram login Admin
+    return;
+  }
    // V103: tidak ada lagi Host default bangkit otomatis - Password 1111-5555 bisa ditebak
   
   // V295: kunci brute-force Host (salah 5x -&gt; kunci 60 detik, per-username, dibagi dengan Halaman 1)
@@ -2296,7 +2332,7 @@ async function pollOnce(force){
 function paksaUpdate(){ try{ let u=new URL(parent.location.href); u.searchParams.set(&#x27;v&#x27;, serverNow()); parent.location.href=u.toString(); }catch(e){ let u=new URL(location.href); u.searchParams.set(&#x27;v&#x27;, serverNow()); location.href=u.toString(); } }
 // V36: BALIK OTOMATIS kalau Host ke-refresh - tanpa Password lagi, tanpa ditolak kunci sendiri
 // V214: Auto-balik Admin kalau ke-refresh - tanpa Password lagi, cuma di HP yang sama (dicek deviceId, kayak Host)
-async function pulihkanAdmin(){ return; /* V12: Admin pindah ke Website Admin */
+async function pulihkanAdmin(){
   try{
     let savedUser=&#x27;&#x27;; try{ savedUser=localStorage.getItem(&#x27;xms_host_user&#x27;)||&#x27;&#x27;; }catch(err){}
     if(savedUser!==&#x27;admin&#x27;) return;
@@ -3589,7 +3625,7 @@ setInterval(function(){
   </div>
 </div>
 <script>
-var IDS={akun:'frame-akun',landing:'frame-landing',bingo75:'frame-bingo75',multi:'frame-multi'};
+var IDS={akun:'frame-akun',landing:'frame-landing',bingo75:'frame-bingo75',multi:'frame-multi',admin:'frame-admin'};
 function cekFrame(nama){ // V373: buktikan di HP sendiri - frame kosong / tidak ada = file di server belum V373 atau cache lama
   try{
     var f=document.getElementById(IDS[nama]); if(!f) return 'tidak ada di file';
