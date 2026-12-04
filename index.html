@@ -6343,8 +6343,8 @@ setInterval(function(){
 },800);
 
 document.addEventListener(&#x27;DOMContentLoaded&#x27;, function(){ setTimeout(function(){ try{ var a=document.getElementById(&#x27;admin&#x27;); if(a) a.classList.remove(&#x27;hidden&#x27;); var h=document.getElementById(&#x27;home&#x27;); if(h) h.classList.add(&#x27;hidden&#x27;); }catch(e){} }, 600); });
-// V3: auto-sync Versi App Firebase ke versi file (3) - biar semua HP dapat banner update
-setTimeout(async function(){ try{ var v=await api(&#x27;GET&#x27;,&#x27;/config/appVersi.json&#x27;); var cur=(typeof v===&#x27;number&#x27;)?v:parseInt(v); if(isNaN(cur)||cur&lt;3){ await api(&#x27;PUT&#x27;,&#x27;/config/appVersi.json&#x27;, 3); } if(typeof refreshVersiApp===&#x27;function&#x27;) refreshVersiApp(); }catch(e){} }, 1500);
+// V3: auto-sync Versi App Firebase ke versi file (2) - biar semua HP dapat banner update
+setTimeout(async function(){ try{ var v=await api(&#x27;GET&#x27;,&#x27;/config/appVersi.json&#x27;); var cur=(typeof v===&#x27;number&#x27;)?v:parseInt(v); if(isNaN(cur)||cur&lt;2){ await api(&#x27;PUT&#x27;,&#x27;/config/appVersi.json&#x27;, 2); } if(typeof refreshVersiApp===&#x27;function&#x27;) refreshVersiApp(); }catch(e){} }, 1500);
 &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;"></iframe>
