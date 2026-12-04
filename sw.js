@@ -1,7 +1,7 @@
-// XMS Bingo - Service Worker (PWA) - V365
+// XMS Bingo - Service Worker (PWA) - V366
 // Nyimpen aplikasi biar bisa dibuka cepat + offline, dan memenuhi syarat PWABuilder buat dibungkus ke toko aplikasi.
 // File ini di-upload terpisah bareng file HTML-nya ke Netlify. Kalau hanya HTML saja yang di-upload, aplikasi tetap jalan (registrasi SW gagal ditangkap).
-const CACHE = 'xms-bingo-v365';
+const CACHE = 'xms-bingo-v366';
 const FILES = ['./','index.html'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(()=>self.skipWaiting()));
