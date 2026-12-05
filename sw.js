@@ -1,10 +1,10 @@
-// XMS Bingo - Service Worker (PWA) - V2
+// XMS Bingo - Service Worker (PWA) - V3
 // Nyimpen aplikasi biar bisa dibuka cepat + offline, dan memenuhi syarat PWABuilder buat dibungkus ke toko aplikasi.
 // File ini di-upload terpisah bareng file HTML-nya ke Netlify. Kalau hanya HTML saja yang di-upload, aplikasi tetap jalan (registrasi SW gagal ditangkap).
-const CACHE = 'xms-bingo-v2';
+const CACHE = 'xms-bingo-v3';
 const FILES = ['./','index.html','manifest.json'];
 self.addEventListener('install', e => {
-  // V2: BUG 2 - addAll gagal total kalau 1 file hilang (manifest.json tidak pernah di-upload). Pakai allSettled: file yang hilang dilewati, SW tetap terpasang.
+  // V3: BUG 2 - addAll gagal total kalau 1 file hilang (manifest.json tidak pernah di-upload). Pakai allSettled: file yang hilang dilewati, SW tetap terpasang.
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(FILES.map(f => c.add(f)))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
