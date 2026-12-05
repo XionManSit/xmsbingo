@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="xms-versi" content="369"><title>XMS Bingo - V369 (Satu File)</title><style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0f172a}iframe{width:100%;height:100vh;height:100dvh;border:0;display:block;background:#fff}
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="xms-versi" content="368"><title>XMS Bingo - V368 (Satu File)</title><style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0f172a}iframe{width:100%;height:100vh;height:100dvh;border:0;display:block;background:#fff}
 /* V280 FIX: no-select juga di halaman INDUK (luar) - berlaku di semua halaman + di dalamnya. Input tetap bisa diketik. */
 *{ -webkit-user-select:none !important; user-select:none !important; -webkit-touch-callout:none !important; }
 input, textarea{ -webkit-user-select:text !important; user-select:text !important; -webkit-touch-callout:default !important; }
@@ -6,7 +6,7 @@ input, textarea{ -webkit-user-select:text !important; user-select:text !importan
 <iframe id="frame-akun" title="XMS Bingo - Login / Daftar Akun" style="width:100%;height:100vh;border:0;display:block" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;id&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no&quot;&gt;
 &lt;title&gt;XMS Bingo - Login / Daftar Akun&lt;/title&gt;
-&lt;meta name=&quot;xms-versi&quot; content=&quot;369&quot;&gt;
+&lt;meta name=&quot;xms-versi&quot; content=&quot;368&quot;&gt;
 &lt;style&gt;
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0f1e3d 0%,#1e3a6e 50%,#0f1e3d 100%);color:#111;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;padding:16px;padding-top:44px;padding-bottom:80px;touch-action:pan-y;min-height:100vh}
 .wrap{max-width:480px;margin:0 auto}.badge{background:#111;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
@@ -256,7 +256,7 @@ try{ terapkanTema(); }catch(e){}
 <iframe id="frame-landing" title="XMS Bingo - Pilih Game" style="display:none" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;id&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no&quot;&gt;
 &lt;title&gt;XMS Bingo - Pilih Game&lt;/title&gt;
-&lt;meta name=&quot;xms-versi&quot; content=&quot;369&quot;&gt;
+&lt;meta name=&quot;xms-versi&quot; content=&quot;368&quot;&gt;
 &lt;style&gt;
 *{box-sizing:border-box}body{margin:0;background:#0f1e3d;color:#111;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;padding:16px;touch-action:pan-y}
 .wrap{max-width:480px;margin:0 auto}.badge{background:#111;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
@@ -485,7 +485,7 @@ async function hitungOnlineLanding(){ // V165: badge Online mengambang (total Bi
   }
 }
 // V180: cek update PINDAH ke Halaman Awal (dari Bingo 75) - biar langsung kelihatan pas buka aplikasi
-let _versiApp = 369;
+let _versiApp = 368;
 function tampilkanBannerUpdate(v){
   let b = document.getElementById(&#x27;bannerUpdate&#x27;);
   if(b){ b.style.display=&#x27;block&#x27;; b.innerHTML = &#x27;🆕 Ada update baru (V&#x27;+v+&#x27;)! &lt;button onclick=&quot;updateAplikasi()&quot; style=&quot;background:#111;color:#fff;padding:6px 12px;font-size:14px;width:auto;margin:0 0 0 8px&quot;&gt;Update Sekarang&lt;/button&gt;&#x27;; }
@@ -580,7 +580,7 @@ mintaWakeLock();
 &gt;"></iframe>
 <iframe id="frame-bingo75" title="XMS Bingo 75" style="display:none" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;id&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Cache-Control&quot; content=&quot;no-cache, no-store, must-revalidate&quot;&gt;&lt;meta http-equiv=&quot;Pragma&quot; content=&quot;no-cache&quot;&gt;&lt;meta http-equiv=&quot;Expires&quot; content=&quot;0&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no&quot;&gt;
-&lt;meta name=&quot;xms-versi&quot; content=&quot;369&quot;&gt;
+&lt;meta name=&quot;xms-versi&quot; content=&quot;368&quot;&gt;
 &lt;meta name=&quot;theme-color&quot; content=&quot;#111111&quot;&gt;
 &lt;title&gt;XMS Bingo&lt;/title&gt;
 &lt;style&gt;
@@ -1489,7 +1489,7 @@ function aturModeFokusPemain(aktif){ // V114: Pemain masuk Mode Fokus begitu Hos
   let p=document.getElementById(&#x27;player&#x27;); if(p) p.classList.toggle(&#x27;fokus-spin&#x27;, !!aktif);
 }
 function toggleDaftarPemain(){ let w=document.getElementById(&#x27;isiDaftarPemain&#x27;); if(!w) return; let buka=w.style.display===&#x27;none&#x27;; w.style.display=buka?&#x27;block&#x27;:&#x27;none&#x27;; let b=document.getElementById(&#x27;btnDaftarPemain&#x27;); if(b) b.textContent=buka?&#x27;▲ Minimize&#x27;:&#x27;▼ Tampilkan&#x27;; }
-function toggleAdminPin(){ /* V369-rename: Admin pindah ke situs sendiri */ try{ if(parent && parent!==window) parent.open(&#x27;../xmsadmin/index.html&#x27;,&#x27;_blank&#x27;); else window.open(&#x27;../xmsadmin/index.html&#x27;,&#x27;_blank&#x27;); }catch(e){ window.open(&#x27;../xmsadmin/index.html&#x27;,&#x27;_blank&#x27;); } popupInfo(&#x27;Admin pindah ke halaman sendiri. Membuka ../xmsadmin/...&#x27;); }
+function toggleAdminPin(){ let w=document.getElementById(&#x27;isiAdminPin&#x27;); if(!w) return; let buka=w.style.display===&#x27;none&#x27;; w.style.display=buka?&#x27;block&#x27;:&#x27;none&#x27;; let b=document.getElementById(&#x27;btnAdminPin&#x27;); if(b) b.textContent=buka?&#x27;▲ Minimize&#x27;:&#x27;▼ Tampilkan&#x27;; }
 function toggleTambahHost(){ let w=document.getElementById(&#x27;isiTambahHost&#x27;); if(!w) return; let buka=w.style.display===&#x27;none&#x27;; w.style.display=buka?&#x27;block&#x27;:&#x27;none&#x27;; let b=document.getElementById(&#x27;btnTambahHost&#x27;); if(b) b.textContent=buka?&#x27;▲ Minimize&#x27;:&#x27;▼ Tampilkan&#x27;; }
 function toggleCardHost(){ let w=document.getElementById(&#x27;isiCardHost&#x27;); if(!w) return; let buka=w.style.display===&#x27;none&#x27;; w.style.display=buka?&#x27;block&#x27;:&#x27;none&#x27;; let b=document.getElementById(&#x27;btnCardHost&#x27;); if(b) b.textContent=buka?&#x27;▲ Minimize&#x27;:&#x27;▼ Tampilkan&#x27;; }
 async function tambahHostOlehAdmin(){ /* V361: guard - form Tambah Host lama sudah tidak ada di HTML, jangan throw kalau dipanggil */ if(!document.getElementById(&#x27;usernameAdminBaru&#x27;) || !document.getElementById(&#x27;pinHostBaru&#x27;)){ return; } /* V365: guard - form Tambah Host lama sudah tidak ada di HTML, jangan throw kalau dipanggil */ if(!document.getElementById(&#x27;usernameAdminBaru&#x27;) || !document.getElementById(&#x27;pinHostBaru&#x27;)){ return; }
@@ -2090,22 +2090,6 @@ async function pollOnce(){
           if(yangBingo){ klaims = {}; klaims[yangBingo.nama] = {waktu: serverNow(), kartu: yangBingo.nama, nama: yangBingo.kartuMilik || yangBingo.nama}; }
         }
         let urutKlaim = Object.values(klaims).sort((a,b)=&gt; (a.waktu - b.waktu) || String(a.nama||&#x27;&#x27;).localeCompare(String(b.nama||&#x27;&#x27;),&#x27;id&#x27;,{sensitivity:&#x27;base&#x27;}));
-        // V369 MODE PERSENTASE TRANSPARAN: kalau Admin set bobot &amp; pemain bisa lihat di room, klaim yang SAH diundi berbobot sesuai persentase itu. Tanpa bobot = pemenang klaim paling awal seperti biasa. Bobot TIDAK boleh diubah mid-game (dikunci saat game jalan).
-        var _bobot = data.bobotPemenang || null;
-        if(_bobot &amp;&amp; Object.keys(_bobot).length){
-          var _sah = [];
-          for(let k of urutKlaim){ let kk = (data.pemain||{})[k.kartu] &amp;&amp; (data.pemain||{})[k.kartu].kartu; if(kk &amp;&amp; kartuBingo(kk, riwayat)) _sah.push(k); }
-          if(_sah.length &gt; 1){
-            var _total = 0; _sah.forEach(k=&gt;{ _total += Number(_bobot[k.nama]||0); });
-            if(_total &gt; 0){
-              var _acak = Math.random()*_total; var _pilih = _sah[0]; var _jalan = 0;
-              for(let k of _sah){ _jalan += Number(_bobot[k.nama]||0); if(_acak &lt;= _jalan){ _pilih = k; break; } }
-              api(&#x27;PATCH&#x27;,&#x27;/rooms/&#x27;+roomId+&#x27;/pemain/&#x27;+encodeURIComponent(_pilih.kartu)+&#x27;.json&#x27;,{bingo:true});
-              api(&#x27;PATCH&#x27;,&#x27;/rooms/&#x27;+roomId+&#x27;.json&#x27;,{pemenang: _pilih.nama, pemenangKartu: _pilih.kartu, pemenangBobot: _bobot, pemenangCara: &#x27;undi-bobot-transparan&#x27;});
-              urutKlaim = [];
-            }
-          }
-        }
         for(let klaim of urutKlaim){
           let kartuKlaim = (data.pemain||{})[klaim.kartu] &amp;&amp; (data.pemain||{})[klaim.kartu].kartu;
           if(kartuKlaim &amp;&amp; kartuBingo(kartuKlaim, riwayat)){
@@ -2567,7 +2551,7 @@ setInterval(function(){
 <iframe id="frame-multi" title="XMS Bingo Multi Player" style="display:none" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;id&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no&quot;&gt;
 &lt;title&gt;Game Bingo Multi Player - XMS Bingo&lt;/title&gt;
-&lt;meta name=&quot;xms-versi&quot; content=&quot;369&quot;&gt;
+&lt;meta name=&quot;xms-versi&quot; content=&quot;368&quot;&gt;
 &lt;style&gt;
 @keyframes denyutGiliran{ 0%{transform:scale(1)} 50%{transform:scale(1.08)} 100%{transform:scale(1)} }
 #hitungMundur.giliran-saya{ animation:denyutGiliran 0.8s ease-in-out infinite; }
@@ -2865,7 +2849,7 @@ async function api(method, path, body){
   }
 }
 // V159 bingo-multi: PvP tanpa Host, room terpisah di /rooms-multi/
-let _versiApp = 369;
+let _versiApp = 368;
 let roomId=null, myName=&#x27;&#x27;, myCard=[], pollTimer=null, suara=true, lastBingoSent=false, homeOnlineTimer=null, serverTimeTimer=null;
 let serverOffset=0; // selisih jam HP vs jam server Firebase (biar countdown 15 detik sinkron di semua HP)
 let deviceId=&#x27;&#x27;; try{ deviceId=localStorage.getItem(&#x27;xms_device_id&#x27;)||&#x27;&#x27;; }catch(e){} // V263: ID unik per HP/browser (1 HP = 1 nama per room, cegah multi-akun)
@@ -3588,8 +3572,6 @@ function konfirmasiKeluar(ya){ /* V365: Ya = hapus sesi (harus login ulang) + ke
   try{ aksiProfilKeluar(); }catch(e){}
 }
 function bukaLoginAwal(jenis, username){ // V282: username opsional (dari popup Akun) -> isi otomatis kolom Username Host
-  // V369-rename: Admin di situs sendiri -> ../xmsadmin/
-  if(jenis==='admin' || jenis==='super'){ try{ window.open('../xmsadmin/index.html','_blank'); }catch(e){ location.href='../xmsadmin/index.html'; } return; }
   try{ switchView('bingo75'); }catch(e){}
   setTimeout(function(){
     try{
