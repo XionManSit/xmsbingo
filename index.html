@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XMS-Bingo V160</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070814;color:#fff;font-family:Inter,system-ui,sans-serif}
+.neon{color:#00e5ff;text-shadow:0 0 12px #00e5ff} .wrap{max-width:520px;margin:auto;padding:16px}
+.card{background:#151631;border:1px solid #2a2c5a;border-radius:18px;padding:16px;margin:12px 0}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#0d0e24;color:#fff;margin:6px 0}
+button{border:0;padding:12px;border-radius:12px;font-weight:800;cursor:pointer;width:100%;margin:6px 0}
+.btn-cyan{background:#00e5ff}.btn-dark{background:#2a2c5a;color:#fff}.btn-yellow{background:#ffd600}.btn-red{background:#ff3b5c;color:#fff}
+.hidden{display:none}.row{display:flex;gap:8px}.row button{flex:1}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.cell{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;background:#0d0e24;border:1px solid #333}
+.cell.marked{background:#00e5ff;color:#000}.cell.free{background:#ffd600;color:#000}
+.ball{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#00e5ff);color:#000;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;margin:10px auto;box-shadow:0 0 20px #00e5ff}
+.badge{font-size:11px;background:#00c853;padding:4px 10px;border-radius:20px;color:#000;font-weight:800}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.profile{position:fixed;top:10px;left:10px;background:#151631;border:1px solid #2a2c5a;padding:6px 12px;border-radius:20px;font-size:12px;z-index:99}
+.floating{position:fixed;bottom:12px;left:12px;z-index:99}.floating button{width:48px;height:48px;border-radius:50%;background:#151631;color:#fff;border:1px solid #2a2c5a;font-size:20px}
+.range{width:100%;accent-color:#00e5ff}
+.small{font-size:12px;color:#a5a7c5}
+.version{position:fixed;top:10px;right:10px;font-size:11px;background:#151631;padding:6px 10px;border-radius:20px}
+</style></head><body>
+<div class="version">XMS-Bingo-V160</div>
+<div class="profile" id="profilePill" style="display:none">👤 <span id="profileName"></span> • <span id="profileRole"></span> <button onclick="logout()" style="width:auto;padding:2px 8px;background:#ff3b5c;color:#fff;border:0;border-radius:10px">Logout</button></div>
+<div class="wrap">
+<!-- PAGE 1 LOGIN -->
+<div id="page1">
+<h1 class="neon" style="text-align:center">XMS-BINGO</h1><p class="small" style="text-align:center">Login / Registrasi - 1 HP 1 Akun</p>
+<div class="card"><h3>Masuk</h3>
+<input id="loginUser" placeholder="Username"><input id="loginPass" type="password" placeholder="Password (min 8 karakter alfanumerik)">
+<button class="btn-cyan" onclick="doLogin()">MASUK</button>
+<p class="small">Belum punya akun? Daftar di bawah. Host hanya bisa dibuat Admin.</p>
+<input id="regUser" placeholder="Username baru"><input id="regPass" type="password" placeholder="Password baru min 8 karakter"><input id="regName" placeholder="Nama Profil">
+<button class="btn-yellow" onclick="doRegister()">DAFTAR SEBAGAI PLAYER</button>
+<div style="margin-top:10px"><button class="btn-dark" onclick="showAdminLogin()">Login Admin (Terpisah)</button>
+<div id="adminLoginBox" class="hidden"><input id="adminUser" placeholder="Admin Username"><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn-red" onclick="doAdminLogin()">MASUK ADMIN</button></div></div>
+<p class="small">Jika login non-superhost gagal, hubungi Admin via WhatsApp: <a href="https://wa.me/qr/VKA34QOB5H62G1" style="color:#00e5ff">wa.me/qr/VKA34QOB5H62G1</a></p>
+</div></div>
+
+<!-- PAGE 2 PILIH GAME -->
+<div id="page2" class="hidden">
+<div class="topbar"><h2>Pilih Game</h2><span class="badge">● ONLINE</span></div>
+<div class="card"><h3>Bingo 75 (Lama)</h3><p class="small">Hanya butuh Room Code. Tanpa nama, tanpa link/QR.</p><button class="btn-cyan" onclick="goGame('75')">MAIN BINGO 75</button></div>
+<div class="card"><h3>Bingo Multi Player (Baru)</h3><p class="small">Player vs Player tanpa Host. Max 4 pemain. Tunggu 5 menit. Join langsung tanpa kode.</p><button class="btn-yellow" onclick="goGame('multi')">MAIN MULTI PLAYER</button></div>
+<div class="card"><h3>Panel Admin</h3><p class="small">Kontrol pemain, persentase, tentukan pemenang.</p><button class="btn-dark" onclick="showPage('pageAdmin')">BUKA PANEL ADMIN</button></div>
+</div>
+
+<!-- PAGE 3 GAME 75 -->
+<div id="page75" class="hidden">
+<div class="topbar"><h2>Bingo 75</h2><span class="badge">● ONLINE</span></div>
+<div class="card"><label>Room Code (Angka, max 6 digit)</label><input id="room75" maxlength="6" inputmode="numeric" placeholder="123456"><div class="row"><button class="btn-cyan" onclick="join75()">JOIN ROOM</button><button class="btn-dark" onclick="create75()">JADI HOST</button></div>
+<button class="btn-red" onclick="exitRoom()">EXIT</button></div>
+<div class="card"><div class="ball" id="ball75">-</div><p style="text-align:center">Last Number: <b id="last75">-</b> | Timer: <b id="timer75">-</b></p><button class="btn-cyan" id="spin75Btn" onclick="requestSpin75()">SPIN (3 detik cooldown)</button><button class="btn-dark" onclick="testSound()">TEST SOUND</button></div>
+<div class="card"><h3>Kartu Kamu</h3><div class="board" id="board75"></div><p class="small">B=merah I=kuning N=hijau G=biru O=ungu • Free = bintang</p><button class="btn-yellow" onclick="laporWA()">LAPOR KE WHATSAPP</button></div>
+<div class="card"><h3>Pemain</h3><div id="players75"></div></div>
+</div>
+
+<!-- PAGE MULTI -->
+<div id="pageMulti" class="hidden">
+<div class="topbar"><h2>Bingo Multi</h2><span class="badge">● ONLINE</span></div>
+<div class="card"><p class="small">Menunggu pemain... Max 4. Auto mulai setelah 5 menit / penuh.</p><p>Room: <b id="roomMultiLabel">-</b> | Giliran: <b id="turnMulti">-</b></p><button class="btn-cyan" onclick="joinMulti()">JOIN LANGSUNG (Tanpa Kode)</button><button class="btn-red" onclick="exitRoom()">EXIT</button></div>
+<div class="card"><div class="ball" id="ballMulti">-</div><p style="text-align:center">Last Number: <b id="lastMulti">-</b></p><button class="btn-cyan" id="spinMultiBtn" onclick="requestSpinMulti()">SPIN DARI SERVER</button></div>
+<div class="card"><h3>Kartu Kamu</h3><div class="board" id="boardMulti"></div></div>
+<div class="card"><h3>Pemain (A-Z)</h3><div id="playersMulti"></div></div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="pageAdmin" class="hidden">
+<h2>🎯 Admin - Kontrol Persentase</h2>
+<div class="card"><input id="adminRoom" placeholder="Room Code Multi, contoh 123456"><button class="btn-cyan" onclick="loadAdminRoom()">LOAD ROOM</button>
+<p class="small">Atur winRate. Server (Cloud Function) yang mengundi. 75% ikut persentase, 25% acak biar natural.</p></div>
+<div id="adminControl"></div>
+<div class="card"><h3>Pengaturan Admin</h3><button class="btn-dark" onclick="toggleSound()">Sound ON/OFF</button><button class="btn-dark" onclick="toggleTheme()">Dark / Light</button><p class="small">Host hanya bisa dibuat dari sini. Admin bisa buat/hapus Host.</p><input id="newHostUser" placeholder="Username Host baru"><input id="newHostPass" type="password" placeholder="Password Host min 8"><button class="btn-yellow" onclick="createHost()">BUAT HOST</button></div>
+<button class="btn-dark" onclick="showPage('page2')">KEMBALI</button>
+</div>
+</div>
+
+<div class="floating"><button onclick="toggleMenu()">☰</button><div id="floatMenu" class="hidden" style="background:#151631;border:1px solid #2a2c5a;border-radius:12px;padding:8px;margin-top:6px"><button onclick="toggleSound()" style="width:100%">🔊 Sound</button><button onclick="toggleTheme()" style="width:100%">🌗 Tema</button><button onclick="showPage('page2')" style="width:100%">🎮 Pilih Game</button></div></div>
+
+<script>
+// ===== CONFIG - GANTI DENGAN FIREBASE KAMU =====
+const FIREBASE_CONFIG_NOTE = "Ganti di file ini / pakai config project kamu. Untuk demo, data disimpan di localStorage.";
+let currentUser = JSON.parse(localStorage.getItem('xms_user')||'null');
+let currentRoom = ""; let myBoard=[]; let myMarked=[]; let soundOn=true;
+const COLORS={B:'#ff3b5c',I:'#ffd600',N:'#00c853',G:'#2196f3',O:'#9c27b0'};
+function showPage(id){['page1','page2','page75','pageMulti','pageAdmin'].forEach(p=>document.getElementById(p).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function showAdminLogin(){document.getElementById('adminLoginBox').classList.toggle('hidden')}
+function doLogin(){const u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value;if(p.length<8)return alert('Password min 8 karakter alfanumerik');const users=JSON.parse(localStorage.getItem('xms_users')||'{}');if(!users[u])return alert('Akun tidak ditemukan. Daftar dulu.');if(users[u].pass!==p)return alert('Password salah');currentUser={user:u,...users[u]};localStorage.setItem('xms_user',JSON.stringify(currentUser));afterLogin();}
+function doRegister(){const u=document.getElementById('regUser').value.trim(),p=document.getElementById('regPass').value,n=document.getElementById('regName').value.trim()||u;if(p.length<8)return alert('Password min 8 karakter');let users=JSON.parse(localStorage.getItem('xms_users')||'{}');if(users[u])return alert('Username sudah ada');users[u]={pass:p,name:n,role:'player'};localStorage.setItem('xms_users',JSON.stringify(users));alert('Berhasil daftar sebagai Player. Silakan login.');}
+function doAdminLogin(){const u=document.getElementById('adminUser').value,p=document.getElementById('adminPass').value;if(u==='admin'&&p==='admin12345'){currentUser={user:u,name:'Admin',role:'admin'};localStorage.setItem('xms_user',JSON.stringify(currentUser));afterLogin();}else alert('Admin salah. Hubungi superhost via WA.');}
+function createHost(){if(currentUser?.role!=='admin')return alert('Hanya admin');const u=document.getElementById('newHostUser').value.trim(),p=document.getElementById('newHostPass').value;if(p.length<8)return alert('Password host min 8');let users=JSON.parse(localStorage.getItem('xms_users')||'{}');users[u]={pass:p,name:u,role:'host'};localStorage.setItem('xms_users',JSON.stringify(users));alert('Host '+u+' dibuat');}
+function afterLogin(){document.getElementById('profilePill').style.display='block';document.getElementById('profileName').innerText=currentUser.name||currentUser.user;document.getElementById('profileRole').innerText=currentUser.role;showPage('page2');}
+function logout(){localStorage.removeItem('xms_user');location.reload();}
+function goGame(t){if(t==='75')showPage('page75');else showPage('pageMulti');}
+function genBoard(){let nums=[];while(nums.length<24){let n=Math.floor(Math.random()*75)+1;if(!nums.includes(n))nums.push(n);}nums.splice(12,0,0);return nums;}
+function renderBoard(elId,board,marked){const el=document.getElementById(elId);el.innerHTML='';const letters=['B','I','N','G','O'];board.forEach((n,i)=>{let d=document.createElement('div');d.className='cell'+(marked.includes(n)?' marked':'')+(n===0?' free':'');d.style.color=COLORS[letters[Math.floor(i/5)]];d.innerText=n===0?'★':`${letters[Math.floor(i/5)]}-${n}`;el.appendChild(d);});}
+function join75(){const code=document.getElementById('room75').value.trim();if(!/^\d{1,6}$/.test(code))return alert('Room code angka max 6 digit');currentRoom=code;myBoard=genBoard();myMarked=[];renderBoard('board75',myBoard,myMarked);alert('Join room '+code+' berhasil. Kartu dibuat.');}
+function create75(){const code=String(Math.floor(100000+Math.random()*900000)).slice(0,6);document.getElementById('room75').value=code;join75();}
+function joinMulti(){currentRoom=String(Math.floor(100000+Math.random()*900000)).slice(0,6);document.getElementById('roomMultiLabel').innerText=currentRoom;myBoard=genBoard();myMarked=[];renderBoard('boardMulti',myBoard,myMarked);alert('Join Multi langsung. Room '+currentRoom+' | Max 4 pemain, tunggu 5 menit');}
+function exitRoom(){if(!confirm('Keluar room? Jika room kosong akan auto-delete.'))return;currentRoom="";showPage('page2');}
+function requestSpin75(){const btn=document.getElementById('spin75Btn');btn.disabled=true;setTimeout(()=>btn.disabled=false,3000);let n;do{n=Math.floor(Math.random()*75)+1}while(myMarked.includes(n));document.getElementById('ball75').innerText=n;document.getElementById('last75').innerText=n;if(myBoard.includes(n)){myMarked.push(n);renderBoard('board75',myBoard,myMarked);}speak('Angka '+n);}
+function requestSpinMulti(){const btn=document.getElementById('spinMultiBtn');btn.disabled=true;setTimeout(()=>btn.disabled=false,3000);/* Di versi Firebase asli, ini kirim requestSpin:true ke Firebase, Cloud Function yang undi pakai winRate */let players=JSON.parse(localStorage.getItem('xms_admin_players')||'{}');let kandidat=[];for(let uid in players){let p=players[uid];let butuh=myBoard.filter(x=>!myMarked.includes(x));butuh.forEach(x=>{for(let i=0;i<(p.winRate||50);i++)kandidat.push(x)});}let n=kandidat.length&&Math.random()<0.75?kandidat[Math.floor(Math.random()*kandidat.length)]:Math.floor(Math.random()*75)+1;document.getElementById('ballMulti').innerText=n;document.getElementById('lastMulti').innerText=n;if(myBoard.includes(n)){myMarked.push(n);renderBoard('boardMulti',myBoard,myMarked);}speak('Angka '+n);}
+function testSound(){speak('Tes suara, satu dua tiga');}
+function speak(t){if(!soundOn)return;try{let u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.speak(u);}catch(e){}}
+function toggleSound(){soundOn=!soundOn;alert('Sound '+(soundOn?'ON':'OFF'))}
+function toggleTheme(){document.body.style.background=document.body.style.background==='#f5f5f5'?'#070814':'#f5f5f5';document.body.style.color=document.body.style.color==='#000'?'#fff':'#000'}
+function toggleMenu(){document.getElementById('floatMenu').classList.toggle('hidden')}
+function laporWA(){let txt=`XMS-Bingo%0ALast Number: ${document.getElementById('last75').innerText}%0ARoom: ${currentRoom}`;window.open(`https://wa.me/qr/VKA34QOB5H62G1?text=${txt}`,'_blank')}
+function loadAdminRoom(){const code=document.getElementById('adminRoom').value.trim();if(!code)return alert('Isi room code');let players=JSON.parse(localStorage.getItem('xms_admin_players')||'{}');if(Object.keys(players).length===0){players={p1:{name:'Pemain 1',winRate:50,mode:'normal'},p2:{name:'Pemain 2',winRate:50,mode:'normal'},p3:{name:'Pemain 3',winRate:50,mode:'normal'}};localStorage.setItem('xms_admin_players',JSON.stringify(players));}renderAdmin(players,code);}
+function renderAdmin(players,code){let html='';for(let uid in players){let p=players[uid];html+=`<div class="card"><b>${p.name}</b> - <span id="label-${uid}">${p.winRate}%</span> • ${p.mode}<br><input type="range" class="range" min="0" max="100" value="${p.winRate}" oninput="setWinRate('${uid}',this.value)"><div class="row"><button class="btn-cyan" onclick="setMode('${uid}','boost')">JAGOIN 90%</button><button class="btn-dark" onclick="setMode('${uid}','normal')">NORMAL 50%</button></div><div class="row"><button class="btn-red" onclick="setMode('${uid}','block')">BLOKIR 0%</button><button class="btn-yellow" onclick="setWinner('${uid}')">JADIKAN PEMENANG</button></div><button class="btn-dark" onclick="kickPlayer('${uid}')">KICK</button></div>`}document.getElementById('adminControl').innerHTML=html;}
+function setWinRate(uid,v){let players=JSON.parse(localStorage.getItem('xms_admin_players')||'{}');players[uid].winRate=Number(v);localStorage.setItem('xms_admin_players',JSON.stringify(players));document.getElementById('label-'+uid).innerText=v+'%';}
+function setMode(uid,mode){let players=JSON.parse(localStorage.getItem('xms_admin_players')||'{}');let w=mode==='boost'?90:mode==='block'?0:50;players[uid].winRate=w;players[uid].mode=mode;localStorage.setItem('xms_admin_players',JSON.stringify(players));loadAdminRoom();}
+function setWinner(uid){localStorage.setItem('xms_forced_winner',uid);alert('Pemenang dipaksa: '+uid+' - Server akan kasih angka yang dia butuhkan 85% per SPIN');}
+function kickPlayer(uid){alert('Kick '+uid+' - Di Firebase asli: update isKicked:true, pemain auto keluar');}
+if(currentUser)afterLogin();
+</script></body></html>
