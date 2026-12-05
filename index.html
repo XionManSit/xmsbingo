@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="xms-versi" content="368"><title>XMS Bingo - V368 (Satu File)</title><style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0f172a}iframe{width:100%;height:100vh;height:100dvh;border:0;display:block;background:#fff}
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="xms-versi" content="326"><title>XMS Bingo - V365 (Satu File)</title><style>html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0f172a}iframe{width:100%;height:100vh;height:100dvh;border:0;display:block;background:#fff}
 /* V280 FIX: no-select juga di halaman INDUK (luar) - berlaku di semua halaman + di dalamnya. Input tetap bisa diketik. */
 *{ -webkit-user-select:none !important; user-select:none !important; -webkit-touch-callout:none !important; }
 input, textarea{ -webkit-user-select:text !important; user-select:text !important; -webkit-touch-callout:default !important; }
@@ -6,7 +6,7 @@ input, textarea{ -webkit-user-select:text !important; user-select:text !importan
 <iframe id="frame-akun" title="XMS Bingo - Login / Daftar Akun" style="width:100%;height:100vh;border:0;display:block" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;id&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no&quot;&gt;
 &lt;title&gt;XMS Bingo - Login / Daftar Akun&lt;/title&gt;
-&lt;meta name=&quot;xms-versi&quot; content=&quot;368&quot;&gt;
+&lt;meta name=&quot;xms-versi&quot; content=&quot;326&quot;&gt;
 &lt;style&gt;
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0f1e3d 0%,#1e3a6e 50%,#0f1e3d 100%);color:#111;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;padding:16px;padding-top:44px;padding-bottom:80px;touch-action:pan-y;min-height:100vh}
 .wrap{max-width:480px;margin:0 auto}.badge{background:#111;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
@@ -256,7 +256,7 @@ try{ terapkanTema(); }catch(e){}
 <iframe id="frame-landing" title="XMS Bingo - Pilih Game" style="display:none" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;id&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no&quot;&gt;
 &lt;title&gt;XMS Bingo - Pilih Game&lt;/title&gt;
-&lt;meta name=&quot;xms-versi&quot; content=&quot;368&quot;&gt;
+&lt;meta name=&quot;xms-versi&quot; content=&quot;326&quot;&gt;
 &lt;style&gt;
 *{box-sizing:border-box}body{margin:0;background:#0f1e3d;color:#111;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;padding:16px;touch-action:pan-y}
 .wrap{max-width:480px;margin:0 auto}.badge{background:#111;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
@@ -485,7 +485,7 @@ async function hitungOnlineLanding(){ // V165: badge Online mengambang (total Bi
   }
 }
 // V180: cek update PINDAH ke Halaman Awal (dari Bingo 75) - biar langsung kelihatan pas buka aplikasi
-let _versiApp = 368;
+let _versiApp = 365;
 function tampilkanBannerUpdate(v){
   let b = document.getElementById(&#x27;bannerUpdate&#x27;);
   if(b){ b.style.display=&#x27;block&#x27;; b.innerHTML = &#x27;🆕 Ada update baru (V&#x27;+v+&#x27;)! &lt;button onclick=&quot;updateAplikasi()&quot; style=&quot;background:#111;color:#fff;padding:6px 12px;font-size:14px;width:auto;margin:0 0 0 8px&quot;&gt;Update Sekarang&lt;/button&gt;&#x27;; }
@@ -580,7 +580,7 @@ mintaWakeLock();
 &gt;"></iframe>
 <iframe id="frame-bingo75" title="XMS Bingo 75" style="display:none" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;id&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta http-equiv=&quot;Cache-Control&quot; content=&quot;no-cache, no-store, must-revalidate&quot;&gt;&lt;meta http-equiv=&quot;Pragma&quot; content=&quot;no-cache&quot;&gt;&lt;meta http-equiv=&quot;Expires&quot; content=&quot;0&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no&quot;&gt;
-&lt;meta name=&quot;xms-versi&quot; content=&quot;368&quot;&gt;
+&lt;meta name=&quot;xms-versi&quot; content=&quot;326&quot;&gt;
 &lt;meta name=&quot;theme-color&quot; content=&quot;#111111&quot;&gt;
 &lt;title&gt;XMS Bingo&lt;/title&gt;
 &lt;style&gt;
@@ -1660,9 +1660,11 @@ async function konfirmasiPinHost(){
   }
   try{
     let roomLama=null; try{ roomLama = await api(&#x27;GET&#x27;,&#x27;/rooms/&#x27;+encodeURIComponent(kodeBaru)+&#x27;.json&#x27;); }catch(err){}
-    // V366 KUNCI KODE ROOM: room yang masih ada pemain / host masih aktif TIDAK BOLEH ditimpa sama sekali, kecuali Admin (via Ambil Alih / Lepas Paksa). Room terlantar TIDAK lagi boleh ditimpa otomatis - host lama harus dilepas Admin dulu.
+    // V117: room terlantar = Host-nya sudah tidak kirim kabar &gt; 60 detik (HP mati / app ketutup paksa) -&gt; boleh ditimpa, jangan kunci kode selamanya
+    let roomTerlantar = false;
+    if(roomLama){ let terakhir = roomLama.hostLastSeen || roomLama.createdAt || 0; roomTerlantar = (serverNow() - terakhir) &gt; 60*1000; }
     // V291: kalau Kode Room ini milik Host ini sendiri (kunci hostAktif cocok + HP sama), langsung PULIH ke room-nya - tidak ditolak, tidak login lagi
-    if(roomLama){ // V366: cek dulu - kalau room ini masih hidup, tolak. Hanya room yang SUDAH ditutup + KOSONG yang boleh dipakai lagi.
+    if(roomLama &amp;&amp; !roomLama.hostKeluar &amp;&amp; roomLama.status!==&#x27;ditutup&#x27; &amp;&amp; !roomTerlantar){
       let kunciSaya=null; try{ kunciSaya = await api(&#x27;GET&#x27;,&#x27;/config/hostAktif/&#x27;+encodeURIComponent(user)+&#x27;.json&#x27;); }catch(err){}
       if(kunciSaya &amp;&amp; kunciSaya.roomId===kodeBaru &amp;&amp; (!kunciSaya.deviceId || kunciSaya.deviceId===deviceId)){
         try{ localStorage.setItem(&#x27;xms_host_room&#x27;, kodeBaru); localStorage.setItem(&#x27;xms_host_user&#x27;, user); }catch(e){}
@@ -1673,11 +1675,7 @@ async function konfirmasiPinHost(){
         try{ await api(&#x27;PUT&#x27;,&#x27;/config/hostAktif/&#x27;+encodeURIComponent(user)+&#x27;.json&#x27;, {roomId:roomId, waktu:serverNow(), username:user, deviceId:deviceId}); }catch(err){}
         startPoll(); return;
       }
-      // V366: hanya boleh pakai lagi kalau room SUDAH ditutup + KOSONG (tidak ada pemain / pending). Selain itu tolak - host terlantar pun tidak boleh ditimpa.
-      var _sudahDitutup = (roomLama.hostKeluar===true || roomLama.status===&#x27;ditutup&#x27;);
-      var _jmlIsi = Object.keys(roomLama.pemain||{}).length + Object.keys(roomLama.pending||{}).length;
-      if(!_sudahDitutup || _jmlIsi&gt;0){ if(infoEl) infoEl.textContent=&#x27;Kode Room &#x27;+kodeBaru+&#x27; masih dipakai (ada pemain / host masih aktif). Pilih kode lain, atau minta Admin melepasnya.&#x27;; popupInfo(&#x27;Kode Room &#x27;+kodeBaru+&#x27; masih dipakai (ada pemain / host masih aktif). Pilih kode lain, atau minta Admin melepasnya.&#x27;); return; }
-      // V366: room sudah ditutup + kosong -> boleh dipakai lagi, lanjut ke PUT di bawah.
+      if(infoEl) infoEl.textContent=&#x27;Kode Room &#x27;+kodeBaru+&#x27; masih dipakai Host lain. Pilih kode lain.&#x27;; popupInfo(&#x27;Kode Room &#x27;+kodeBaru+&#x27; masih dipakai Host lain. Pilih kode lain.&#x27;); return;
     }
     let sesiBaru = serverNow()+&#x27;-&#x27;+Math.random().toString(36).slice(2,8); // V116: token sesi unik - biar DELETE lepas tidak salah hapus room baru yang pakai kode sama
     let _deckBaru=acakDeck(modeGame===&#x27;multi&#x27;?25:75); await api(&#x27;PUT&#x27;,&#x27;/rooms/&#x27;+encodeURIComponent(kodeBaru)+&#x27;.json&#x27;,{kode:kodeBaru,mode:modeGame,status:&#x27;menunggu&#x27;,angkaTerakhir:null,pemenang:null,pemain:{},hostKeluar:false,createdAt:serverNow(),sesi:sesiBaru,deck:_deckBaru,deckIndex:0}); // V365: deck dikunci di Firebase - angka hanya dari deck ini
@@ -2551,7 +2549,7 @@ setInterval(function(){
 <iframe id="frame-multi" title="XMS Bingo Multi Player" style="display:none" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;id&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no&quot;&gt;
 &lt;title&gt;Game Bingo Multi Player - XMS Bingo&lt;/title&gt;
-&lt;meta name=&quot;xms-versi&quot; content=&quot;368&quot;&gt;
+&lt;meta name=&quot;xms-versi&quot; content=&quot;326&quot;&gt;
 &lt;style&gt;
 @keyframes denyutGiliran{ 0%{transform:scale(1)} 50%{transform:scale(1.08)} 100%{transform:scale(1)} }
 #hitungMundur.giliran-saya{ animation:denyutGiliran 0.8s ease-in-out infinite; }
@@ -2849,7 +2847,7 @@ async function api(method, path, body){
   }
 }
 // V159 bingo-multi: PvP tanpa Host, room terpisah di /rooms-multi/
-let _versiApp = 368;
+let _versiApp = 365;
 let roomId=null, myName=&#x27;&#x27;, myCard=[], pollTimer=null, suara=true, lastBingoSent=false, homeOnlineTimer=null, serverTimeTimer=null;
 let serverOffset=0; // selisih jam HP vs jam server Firebase (biar countdown 15 detik sinkron di semua HP)
 let deviceId=&#x27;&#x27;; try{ deviceId=localStorage.getItem(&#x27;xms_device_id&#x27;)||&#x27;&#x27;; }catch(e){} // V263: ID unik per HP/browser (1 HP = 1 nama per room, cegah multi-akun)
@@ -3463,16 +3461,6 @@ setInterval(function(){
     <button onclick="konfirmasiKeluar(false)" style="background:#eee;color:#111;width:100%;padding:10px;border:0;border-radius:10px;font-weight:800;margin-top:8px;cursor:pointer">Batal</button>
   </div>
 </div>
-<div id="popupKeluarRoom" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:10000000;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#fff;color:#111;padding:20px;border-radius:16px;max-width:340px;width:100%;text-align:center">
-    <b style="font-size:18px">Keluar dari Room?</b>
-    <p id="teksKeluarRoom" style="margin:10px 0 0;color:#555">Kamu masih di dalam room. Mau keluar dari room juga?</p>
-    <p style="margin:6px 0 0;color:#b45309;font-size:13px">Kalau cuma pindah halaman, room tetap jalan dan kamu tetap jadi Host / Pemain di belakang.</p>
-    <button onclick="konfirmasiKeluarRoom('keluar')" style="background:#dc2626;color:#fff;width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;margin-top:16px;cursor:pointer">Ya, Keluar Room + ke Halaman 2</button>
-    <button onclick="konfirmasiKeluarRoom('pindah')" style="background:#111;color:#fff;width:100%;padding:12px;border:0;border-radius:10px;font-weight:800;margin-top:8px;cursor:pointer">Cuma Pindah Halaman</button>
-    <button onclick="konfirmasiKeluarRoom('batal')" style="background:#eee;color:#111;width:100%;padding:10px;border:0;border-radius:10px;font-weight:800;margin-top:8px;cursor:pointer">Batal</button>
-  </div>
-</div>
 <div id="popupDataAkun" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:10000000;align-items:center;justify-content:center;padding:20px">
   <div style="background:#fff;color:#111;padding:20px;border-radius:16px;max-width:420px;width:100%;max-height:85vh;overflow:auto">
     <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">👥 Data Pemain</b><button onclick="tutupPopupDataAkun()" style="background:#111;color:#fff;padding:6px 12px;font-size:14px;width:auto;border-radius:8px">✕</button></div>
@@ -3500,69 +3488,13 @@ function showView(nama,dorong){
   try{ updateProfilMelayang(); }catch(e){}
 }
 function switchView(nama){ showView(nama,true); }
-function _cekDiDalamRoom(namaView){
-  try{
-    var f=document.getElementById(namaView==='multi' ? 'frame-multi' : 'frame-bingo75');
-    var d=f && f.contentDocument;
-    if(!d) return {diRoom:false, peran:''};
-    if(namaView==='multi'){
-      var g=d.getElementById('game');
-      var diRoom = g && !g.classList.contains('hidden');
-      return {diRoom:!!diRoom, peran: diRoom ? 'Pemain (Multi)' : ''};
-    }
-    var h=d.getElementById('host');
-    var pl=d.getElementById('player');
-    var diHost = h && !h.classList.contains('hidden');
-    var diPemain = pl && !pl.classList.contains('hidden');
-    return {diRoom: !!(diHost||diPemain), peran: diHost ? 'Host' : (diPemain ? 'Pemain' : '')};
-  }catch(e){ return {diRoom:false, peran:''}; }
-}
-function klikKembali(){ /* V368: tombol kembali melayang - kalau lagi di dalam room, tanya Keluar Room dulu biar tidak jadi host hantu */
+function klikKembali(){ /* V365: tombol kembali melayang - dari game ke Halaman 2, dari Halaman 2 tanya keluar */
   var v = window._viewAktif || 'akun';
   if(v === 'landing'){
     var pop = document.getElementById('popupKeluar');
     if(pop) pop.style.display = 'flex';
   } else if(v === 'bingo75' || v === 'multi'){
-    var cek = _cekDiDalamRoom(v);
-    if(cek.diRoom){
-      var t=document.getElementById('teksKeluarRoom');
-      if(t) t.textContent='Kamu masih di dalam room sebagai '+cek.peran+'. Mau keluar dari room juga?';
-      var pop2=document.getElementById('popupKeluarRoom');
-      if(pop2) pop2.style.display='flex';
-    } else {
-      try{ showView('landing', true); }catch(e){}
-    }
-  }
-}
-function konfirmasiKeluarRoom(pilihan){ /* V368: pilihan = keluar | pindah | batal */
-  var pop=document.getElementById('popupKeluarRoom');
-  if(pop) pop.style.display='none';
-  if(pilihan==='batal') return;
-  var v = window._viewAktif || 'akun';
-  if(pilihan==='pindah'){ try{ showView('landing', true); }catch(e){} return; }
-  if(pilihan==='keluar'){
-    try{
-      var f=document.getElementById(v==='multi' ? 'frame-multi' : 'frame-bingo75');
-      var w=f && f.contentWindow;
-      if(w){
-        if(v==='multi'){ if(w.keluarRoom) w.keluarRoom(); }
-        else {
-          var cek=_cekDiDalamRoom(v);
-          if(cek.peran==='Host'){ if(w.lepasHost) w.lepasHost(); }
-          else { if(w.keluarGame) w.keluarGame(); }
-        }
-      }
-    }catch(e){}
-    /* V368: tunggu sampai iframe benar-benar keluar room (panel host/player ketutup), baru pindah ke Halaman 2. Kalau user Batal di konfirmasi dalam room, tidak jadi pindah. */
-    var percobaan=0;
-    var timer=setInterval(function(){
-      percobaan++;
-      var c2=_cekDiDalamRoom(v);
-      if(!c2.diRoom || percobaan>=12){
-        clearInterval(timer);
-        if(!c2.diRoom){ try{ showView('landing', true); }catch(e){} }
-      }
-    }, 400);
+    try{ showView('landing', true); }catch(e){}
   }
 }
 function konfirmasiKeluar(ya){ /* V365: Ya = hapus sesi (harus login ulang) + ke Halaman 1, Batal = tetap */
